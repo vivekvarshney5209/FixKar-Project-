@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FixKar – Trusted Home Services</title>
+  <meta name="description" content="Book plumbers, electricians and masons with transparent pricing. Hackathon prototype.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="logo" aria-label="FixKar home"><span class="logo__mark">F</span>FixKar</a>
+      <div class="portal-switch" role="group" aria-label="Choose portal">
+        <button type="button" id="portalCustomer" aria-pressed="true">Customers</button>
+        <button type="button" id="portalWorker" aria-pressed="false">Workers</button>
+      </div>
+      <nav id="menu" class="nav__links" aria-label="Main">
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#how" data-i18n="nav_how">How it works</a>
+        <a href="#plan" data-i18n="nav_plan">Plan</a>
+        <a href="#faq">FAQ</a>
+        <span class="user-name" id="userName" hidden></span>
+        <button type="button" class="linkbtn" id="authBtn">Log in</button>
+        <a href="#book" class="btn btn--small" data-i18n="nav_book">Book now</a>
+      </nav>
+      <div class="nav__tools">
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">हि</button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+        <button class="icon-btn nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <h1 data-i18n="hero_title">Trusted Home Services. Transparent Pricing. Faster Help.</h1>
+          <p class="lead" data-i18n="hero_sub">Book a plumber, electrician or mason with an upfront price estimate before anyone arrives.</p>
+          <div class="hero__cta">
+            <a href="#book" class="btn" data-i18n="nav_book">Book now</a>
+            <a href="#how" class="btn btn--ghost" data-i18n="nav_how">How it works</a>
+          </div>
+          <form class="search" id="searchForm" role="search">
+            <label class="sr-only" for="searchInput">Search services</label>
+            <input id="searchInput" type="search" placeholder="Try “leaking tap”, “fan not working”, “wall crack”" autocomplete="off">
+            <button class="btn" type="submit">Search</button>
+          </form>
+          <p class="note">Prototype: prices and workers are sample data.</p>
+        </div>
+        <aside class="hero__card" aria-label="Sample estimate">
+          <p class="hero__card-title">Sample estimate</p>
+          <ul class="estimate-list">
+            <li><span>Visit &amp; inspection</span><b>₹199</b></li>
+            <li><span>Tap washer repair</span><b>₹250</b></li>
+            <li><span>Urgent slot</span><b>₹150</b></li>
+          </ul>
+          <p class="hero__total"><span>Estimated total</span><b>₹599</b></p>
+          <p class="note">Final price is confirmed by the professional on site.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section container" id="services">
+      <h2 data-i18n="sec_services">Popular services</h2>
+      <div class="chips" id="chips" role="group" aria-label="Filter services"></div>
+      <div class="grid grid--3" id="serviceGrid"></div>
+      <p class="empty" id="emptyMsg" hidden>No service matches that search. Try “plumber”, “wiring” or “wall”.</p>
+    </section>
+
+    <section class="section section--alt" id="how">
+      <div class="container">
+        <h2 data-i18n="sec_how">How FixKar works</h2>
+        <ol class="steps">
+          <li><b>Choose a service</b><span>Pick a service and describe the problem.</span></li>
+          <li><b>See the estimate</b><span>Get a price range before you confirm.</span></li>
+          <li><b>Get assigned</b><span>A nearby professional is matched to your slot.</span></li>
+          <li><b>Rate the work</b><span>Leave a review once the job is done.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2 data-i18n="sec_why">Why choose FixKar</h2>
+      <div class="grid grid--3">
+        <article class="card"><h3>Transparent pricing</h3><p>Visit fee and service rates are shown before you book.</p></article>
+        <article class="card"><h3>Verified workers</h3><p>Every professional goes through the checks listed below.</p></article>
+        <article class="card"><h3>Booking management</h3><p>Track, cancel and review bookings from one place.</p></article>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container split">
+        <div>
+          <h2>How worker verification works</h2>
+          <p class="note">Planned process. In this prototype no real verification is performed.</p>
+        </div>
+        <ul class="checklist">
+          <li><b>Identity check</b> Government ID reviewed by our team.</li>
+          <li><b>Skill assessment</b> Practical test for the trade.</li>
+          <li><b>Background screening</b> Address and reference check.</li>
+          <li><b>Ongoing ratings</b> Low-rated workers are reviewed.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="target">
+        <div class="target__big">30<small>min</small></div>
+        <div>
+          <h2>Our 30-minute response target</h2>
+          <p>For urgent jobs we aim to assign a professional within 30 minutes. This is a target, not a guarantee; timing depends on your area and availability.</p>
+          <a href="#book" class="btn btn--light">Book an urgent slot</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2 data-i18n="sec_reviews">Customer testimonials</h2>
+      <p class="note">Sample content written for this demo. These are not real customers.</p>
+      <div class="grid grid--3" id="testimonials"></div>
+    </section>
+
+    <section class="section section--alt" id="plan">
+      <div class="container plan">
+        <div>
+          <h2>Annual maintenance plan</h2>
+          <p class="price">₹999<small>/year</small></p>
+          <ul class="ticks">
+            <li>2 preventive home check-ups</li>
+            <li>No visit fee on repairs</li>
+            <li>Priority slot booking</li>
+          </ul>
+        </div>
+        <div class="plan__action">
+          <button class="btn" id="planBtn" type="button">Join the waitlist</button>
+          <p class="note">Payments are not live. This saves your interest on this device only.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="book">
+      <h2>Book a service</h2>
+      <div class="gate" id="bookGate">
+        <p><b>Log in to book a service.</b> A free account lets you confirm bookings, see your history and leave reviews.</p>
+        <button type="button" class="btn" id="gateLogin">Log in or sign up</button>
+      </div>
+      <div class="gate" id="bookAsWorker" hidden>
+        <p><b>You are logged in as a worker.</b> Customer requests show up in the worker portal. This form is for customer accounts.</p>
+        <button type="button" class="btn" id="goWorkerFromBook">Open worker portal</button>
+      </div>
+      <div class="book" data-gated>
+        <form id="bookForm" class="form" novalidate>
+          <div class="field"><label for="fService">Service</label>
+            <select id="fService" required></select><small class="error" id="eService"></small></div>
+          <div class="field"><label for="fName">Your name</label>
+            <input id="fName" type="text" autocomplete="name" required><small class="error" id="eName"></small></div>
+          <div class="field"><label for="fPhone">Mobile number</label>
+            <input id="fPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" required><small class="error" id="ePhone"></small></div>
+          <div class="field"><label for="fAddress">Address</label>
+            <input id="fAddress" type="text" autocomplete="street-address" required><small class="error" id="eAddress"></small></div>
+          <div class="field"><label for="fDate">Date</label>
+            <input id="fDate" type="date" required><small class="error" id="eDate"></small></div>
+          <div class="field"><label for="fSlot">Time slot</label>
+            <select id="fSlot"><option>9 AM – 12 PM</option><option>12 PM – 3 PM</option><option>3 PM – 6 PM</option></select><small class="error" id="eSlot"></small></div>
+          <label class="check"><input id="fUrgent" type="checkbox"> Urgent (aim for 30 minutes, +₹150)</label>
+          <button class="btn" type="submit">Confirm booking</button>
+        </form>
+        <aside class="summary" aria-live="polite">
+          <h3>Price estimate</h3>
+          <p class="summary__total" id="estTotal">₹0</p>
+          <ul class="estimate-list" id="estList"></ul>
+          <p class="note">Sample pricing. Pay the professional after the job; no online payment in this prototype.</p>
+        </aside>
+      </div>
+
+      <div class="split split--top" data-gated>
+        <div>
+          <h3>Booking history</h3>
+          <ul class="list" id="history"></ul>
+        </div>
+        <div>
+          <h3>Rate a completed booking</h3>
+          <form id="reviewForm" class="form" novalidate>
+            <div class="field"><label for="rBooking">Booking</label><select id="rBooking"></select></div>
+            <div class="field"><label for="rStars">Rating</label>
+              <select id="rStars"><option value="5">5 – Excellent</option><option value="4">4 – Good</option><option value="3">3 – Okay</option><option value="2">2 – Poor</option><option value="1">1 – Bad</option></select></div>
+            <div class="field"><label for="rText">Comment</label><textarea id="rText" rows="3" maxlength="200"></textarea><small class="error" id="eReview"></small></div>
+            <button class="btn" type="submit">Submit review</button>
+          </form>
+          <ul class="list" id="reviews"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="faq">
+      <h2>Frequently asked questions</h2>
+      <div class="faq" id="faqList"></div>
+    </section>
+  </main>
+
+  <main id="workerApp" hidden>
+    <section class="section container" id="workerTop">
+      <h1>Worker portal</h1>
+      <p class="lead" id="workerLead">Sign in with the email and password you used when you signed up as a worker. Requests for your trade appear here on their own.</p>
+      <div class="gate" id="workerGate">
+        <p id="workerGateText"><b>Log in as a worker.</b> On sign up, choose “Worker — I take jobs” and your trade.</p>
+        <button type="button" class="btn" id="workerLogin">Log in or sign up</button>
+      </div>
+      <div id="workerDash" hidden>
+        <p class="note" id="workerMeta"></p>
+        <h2>New requests</h2>
+        <ul class="list" id="openJobs"></ul>
+        <h2>Jobs you accepted</h2>
+        <ul class="list" id="myJobs"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div><a href="#top" class="logo"><span class="logo__mark">F</span>FixKar</a><p>Trusted Home Services. Transparent Pricing. Faster Help.</p></div>
+      <nav aria-label="Footer"><b>Explore</b><a href="#services">Services</a><a href="#how">How it works</a><a href="#plan">Maintenance plan</a></nav>
+      <nav aria-label="Footer help"><b>Help</b><a href="#book">Book a service</a><a href="#faq">FAQ</a><button type="button" class="linkish" id="clearBtn">Clear demo data</button></nav>
+    </div>
+    <p class="container footer__note">Hackathon prototype. Live tracking is simulated; no payments, OTP or real verification.</p>
+  </footer>
+
+  <dialog id="confirmDlg" aria-labelledby="dlgTitle">
+    <h3 id="dlgTitle">Booking confirmed</h3>
+    <p id="dlgBody"></p>
+    <p class="track" id="trackMsg"></p>
+    <p class="note">A worker for this trade can accept the request and call you. Their number appears in your booking history.</p>
+    <button class="btn" id="dlgClose" type="button">Done</button>
+  </dialog>
+  <dialog id="authDlg" aria-labelledby="authTitle">
+    <h3 id="authTitle">Log in to FixKar</h3>
+    <div class="chips" id="authTabs" role="group" aria-label="Account">
+      <button type="button" class="chip" data-mode="login" aria-pressed="true">Log in</button>
+      <button type="button" class="chip" data-mode="signup" aria-pressed="false">Sign up</button>
+    </div>
+    <form id="authForm" class="form" novalidate>
+      <div class="field" data-for="signup" hidden><label for="aRole">Account type</label>
+        <select id="aRole">
+          <option value="customer">Customer — I need a service</option>
+          <option value="worker">Worker — I take jobs</option>
+        </select>
+      </div>
+      <div class="field" id="aTradeWrap" hidden><label for="aTrade">Your trade</label>
+        <select id="aTrade"><option>Plumber</option><option>Electrician</option><option>Mason</option></select>
+      </div>
+      <div class="field" data-for="signup" hidden><label for="aName">Full name</label><input id="aName" type="text" autocomplete="name"></div>
+      <div class="field" data-for="signup" hidden><label for="aPhone">Mobile number</label><input id="aPhone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national"></div>
+      <div class="field" data-for="login signup forgot"><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email"></div>
+      <div class="field" data-for="login signup reset"><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password"></div>
+      <p class="auth-msg" id="aMsg" role="status"></p>
+      <button class="btn" type="submit" id="aSubmit">Log in</button>
+      <button type="button" class="linkish" id="aForgot">Forgot password?</button>
+      <button type="button" class="linkish" id="aBack" hidden>Back to log in</button>
+    </form>
+    <button class="btn btn--ghost auth-close" id="aClose" type="button">Close</button>
+  </dialog>
+  <button type="button" class="assist-launch" id="assistBtn" aria-expanded="false" aria-controls="assistPanel">Need help?</button>
+  <section class="assist" id="assistPanel" aria-labelledby="assistTitle" hidden>
+    <header class="assist__head">
+      <div><b id="assistTitle">FixKar Assistant</b><small id="assistMode">Instant helper</small></div>
+      <button type="button" class="icon-btn" id="assistClose" aria-label="Close assistant">✕</button>
+    </header>
+    <div class="assist__log" id="assistLog" role="log" aria-live="polite"></div>
+    <div class="assist__chips" id="assistChips"></div>
+    <form class="assist__form" id="assistForm">
+      <label class="sr-only" for="assistInput">Your message</label>
+      <input id="assistInput" type="text" maxlength="300" autocomplete="off" placeholder="Describe your problem…">
+      <button class="btn btn--small" type="submit" id="assistSend">Send</button>
+    </form>
+    <p class="assist__note" id="assistNote"></p>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Supabase (Phase 1): pinned official client, then public config, then our reusable client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="jobs.js"></script>
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+  <script src="db.js"></script>
+  <script src="assistant.js"></script>
+</body>
+</html>
